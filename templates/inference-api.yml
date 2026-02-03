@@ -1,0 +1,129 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis-deployment
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: redis
+spec:
+  selector:
+    matchLabels:
+      app: redis
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+      - name: redis
+        image: {{ .Values.redis.image }}
+        ports:
+        - containerPort: 6379
+          name: redis
+      imagePullSecrets:
+        - name: goharborcred
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres-deployment
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: postgres
+spec:
+  selector:
+    matchLabels:
+      app: postgres
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+      - name: postgres
+        image: {{ .Values.postgres.image }}
+        ports:
+        - containerPort: 5432
+          name: postgres
+        env:
+          - name: POSTGRES_DB
+            value: {{ .Values.inference_api.POSTGRES_DB }}
+          - name: POSTGRES_USER
+            value: {{ .Values.inference_api.POSTGRES_USER }}
+          - name: POSTGRES_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: inference-api-secrets
+                key: POSTGRES_PASSWORD
+      imagePullSecrets:
+        - name: goharborcred
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inference-api-deployment
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: inference-api
+spec:
+  selector:
+    matchLabels:
+      app: inference-api
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: inference-api
+    spec:
+      containers:
+      - name: inference-api
+        image: {{ .Values.image }}
+        ports:
+        - containerPort: 8000
+          name: inference-api
+        envFrom:
+          - configMapRef:
+              name: inference-api-config
+          - secretRef:
+              name: inference-api-secrets
+      imagePullSecrets:
+        - name: goharborcred
+---
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: {{ .Release.Namespace }}
+  name: inference-api-service
+spec:
+  selector:
+    app: inference-api
+  type: ClusterIP
+  ports:
+    - name: inference-api
+      port: 80
+      targetPort: 8000
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: inference-api-config
+  namespace: {{ .Release.Namespace }}
+data:
+  http_proxy: {{ .Values.http_proxy }}
+  https_proxy: {{ .Values.https_proxy }}
+  GLOBUS_COMPUTE_EXECUTOR_DEBUG: False
+  RATE_LIMIT_PER_SEC_PER_USER: {{ .Values.inference_api.RATE_LIMIT_PER_SEC_PER_USER }}
+  POSTGRES_DB: {{ .Values.inference_api.POSTGRES_DB }}
+  POSTGRES_USER: {{ .Values.inference_api.POSTGRES_USER }}
+  PGDATABASE: {{ .Values.inference_api.POSTGRES_DB }}
+  PGUSER: {{ .Values.inference_api.POSTGRES_USER }}
+  PGHOST: {{ .Values.inference_api.PGHOST }}
+  PGPORT: {{ .Values.inference_api.PGPORT }}
+  USE_REDIS_CACHE: True
+  REDIS_URL: {{ .Values.inference_api.REDIS_URL }}
+  RUNNING_AUTOMATED_TEST_SUITE: False
+  METIS_STATUS_URL: {{ .Values.inference_api.METIS_STATUS_URL }}
+  GLOBUS_DASHBOARD_REDIRECT_URI: {{ .Values.inference_api.GLOBUS_DASHBOARD_REDIRECT_URI }}
