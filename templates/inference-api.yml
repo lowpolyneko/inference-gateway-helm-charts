@@ -82,7 +82,7 @@ spec:
       - name: inference-api
         image: {{ .Values.image }}
         ports:
-        - containerPort: 8000
+        - containerPort: 7000
           name: inference-api
         envFrom:
           - configMapRef:
@@ -104,7 +104,7 @@ spec:
   ports:
     - name: inference-api
       port: 80
-      targetPort: 8000
+      targetPort: 7000
 ---
 apiVersion: v1
 kind: ConfigMap
