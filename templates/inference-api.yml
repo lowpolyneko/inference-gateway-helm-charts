@@ -18,9 +18,9 @@ spec:
     spec:
       containers:
       - name: redis
-        image: {{ .Values.redis.image }}
+        image: {{ .Values.redis.image | quote }}
         ports:
-        - containerPort: 6379
+        - containerPort: {{ .Values.redis.PORT | default 6379 }} 
           name: redis
       imagePullSecrets:
         - name: goharborcred
@@ -44,15 +44,15 @@ spec:
     spec:
       containers:
       - name: postgres
-        image: {{ .Values.postgres.image }}
+        image: {{ .Values.postgres.image | quote }}
         ports:
-        - containerPort: 5432
+        - containerPort: {{ .Values.postgres.PGPORT}}
           name: postgres
         env:
           - name: POSTGRES_DB
-            value: {{ .Values.inference_api.POSTGRES_DB }}
+            value: {{ .Values.postgres.POSTGRES_DB | quote }}
           - name: POSTGRES_USER
-            value: {{ .Values.inference_api.POSTGRES_USER }}
+            value: {{ .Values.postgres.POSTGRES_USER | quote }}
           - name: POSTGRES_PASSWORD
             valueFrom:
               secretKeyRef:
@@ -80,7 +80,7 @@ spec:
     spec:
       containers:
       - name: inference-api
-        image: {{ .Values.image }}
+        image: {{ .Values.inference_api.image | quote }}
         ports:
         - containerPort: 7000
           name: inference-api
@@ -107,23 +107,55 @@ spec:
       targetPort: 7000
 ---
 apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: postgres
+spec:
+  selector:
+    app: postgres
+  ports:
+    - name: postgres
+      port: {{ .Values.postgres.PGPORT | default 5432 }}
+      targetPort: {{ .Values.postgres.PGPORT | default 5432 }}
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: redis
+spec:
+  selector:
+    app: redis
+  ports:
+    - name: redis
+      port: {{ .Values.redis.PORT | default 6379 }} 
+      targetPort: {{ .Values.redis.PORT | default 6379 }} 
+  type: ClusterIP
+---
+apiVersion: v1
 kind: ConfigMap
 metadata:
   name: inference-api-config
   namespace: {{ .Release.Namespace }}
 data:
-  http_proxy: {{ .Values.http_proxy }}
-  https_proxy: {{ .Values.https_proxy }}
-  GLOBUS_COMPUTE_EXECUTOR_DEBUG: False
-  RATE_LIMIT_PER_SEC_PER_USER: {{ .Values.inference_api.RATE_LIMIT_PER_SEC_PER_USER }}
-  POSTGRES_DB: {{ .Values.inference_api.POSTGRES_DB }}
-  POSTGRES_USER: {{ .Values.inference_api.POSTGRES_USER }}
-  PGDATABASE: {{ .Values.inference_api.POSTGRES_DB }}
-  PGUSER: {{ .Values.inference_api.POSTGRES_USER }}
-  PGHOST: {{ .Values.inference_api.PGHOST }}
-  PGPORT: {{ .Values.inference_api.PGPORT }}
-  USE_REDIS_CACHE: True
-  REDIS_URL: {{ .Values.inference_api.REDIS_URL }}
-  RUNNING_AUTOMATED_TEST_SUITE: False
-  METIS_STATUS_URL: {{ .Values.inference_api.METIS_STATUS_URL }}
-  GLOBUS_DASHBOARD_REDIRECT_URI: {{ .Values.inference_api.GLOBUS_DASHBOARD_REDIRECT_URI }}
+  http_proxy: {{ .Values.http_proxy | quote}}
+  https_proxy: {{ .Values.https_proxy | quote }}
+  GLOBUS_COMPUTE_EXECUTOR_DEBUG: "false"
+  RATE_LIMIT_PER_SEC_PER_USER: {{ .Values.inference_api.RATE_LIMIT_PER_SEC_PER_USER | quote }}
+  POSTGRES_DB: {{ .Values.postgres.POSTGRES_DB | quote }}
+  POSTGRES_USER: {{ .Values.postgres.POSTGRES_USER | quote }}
+  PGDATABASE: {{ .Values.postgres.POSTGRES_DB | quote }}
+  PGUSER: {{ .Values.postgres.POSTGRES_USER | quote }}
+  PGHOST: {{ "postgres" | quote }}
+  PGPORT: {{ .Values.postgres.PGPORT | quote }}
+  USE_REDIS_CACHE: "true"
+  REDIS_URL: {{ "redis://redis:6379/0" | quote }}
+  RUNNING_AUTOMATED_TEST_SUITE: "false"
+  METIS_STATUS_URL: {{ .Values.inference_api.METIS_STATUS_URL | quote }}
+  GLOBUS_DASHBOARD_REDIRECT_URI: {{ .Values.inference_api.GLOBUS_DASHBOARD_REDIRECT_URI | quote }}

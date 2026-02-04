@@ -1,19 +1,19 @@
 http_proxy: http://proxy.alcf.anl.gov:3128/
 https_proxy: http://proxy.alcf.anl.gov:3128/
 
+inference_api:
+  image: goharbor.alcf.anl.gov/inference-service/inference-api:sleep
+  RATE_LIMIT_PER_SEC_PER_USER: 40
+  REDIS_URL: redis://127.0.0.1:6379/1
+  METIS_STATUS_URL: https://metis.alcf.anl.gov/status
+  GLOBUS_DASHBOARD_REDIRECT_URI: http://localhost:8000/dashboard/callback
+
 postgres:
   image: goharbor.alcf.anl.gov/inference-service/postgres:15
+  POSTGRES_DB: postgres
+  POSTGRES_USER: dataportaldev
+  PGPORT: 5432
 
 redis:
   image: goharbor.alcf.anl.gov/inference-service/redis:7
-
-inference_api:
-  image: goharbor.alcf.anl.gov/inference-service/inference-api:v0.1
-  RATE_LIMIT_PER_SEC_PER_USER: 40
-  POSTGRES_DB: postgres
-  POSTGRES_USER: dataportaldev
-  PGHOST: localhost
-  PGPORT: 5432
-  REDIS_URL: "redis://127.0.0.1:6379/1"
-  METIS_STATUS_URL: https://metis.alcf.anl.gov/status
-  GLOBUS_DASHBOARD_REDIRECT_URI: http://localhost:8000/dashboard/callback
+  PORT: 6379
