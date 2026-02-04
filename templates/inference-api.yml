@@ -1,4 +1,5 @@
 ---
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -24,7 +25,9 @@ spec:
           name: redis
       imagePullSecrets:
         - name: goharborcred
+
 ---
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -60,7 +63,9 @@ spec:
                 key: POSTGRES_PASSWORD
       imagePullSecrets:
         - name: goharborcred
+
 ---
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -91,7 +96,9 @@ spec:
               name: inference-api-secrets
       imagePullSecrets:
         - name: goharborcred
+
 ---
+
 apiVersion: v1
 kind: Service
 metadata:
@@ -105,7 +112,9 @@ spec:
     - name: inference-api
       port: 80
       targetPort: 7000
+
 ---
+
 apiVersion: v1
 kind: Service
 metadata:
@@ -121,7 +130,9 @@ spec:
       port: {{ .Values.postgres.PGPORT | default 5432 }}
       targetPort: {{ .Values.postgres.PGPORT | default 5432 }}
   type: ClusterIP
+
 ---
+
 apiVersion: v1
 kind: Service
 metadata:
@@ -137,7 +148,9 @@ spec:
       port: {{ .Values.redis.PORT | default 6379 }} 
       targetPort: {{ .Values.redis.PORT | default 6379 }} 
   type: ClusterIP
+
 ---
+
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -152,10 +165,11 @@ data:
   POSTGRES_USER: {{ .Values.postgres.POSTGRES_USER | quote }}
   PGDATABASE: {{ .Values.postgres.POSTGRES_DB | quote }}
   PGUSER: {{ .Values.postgres.POSTGRES_USER | quote }}
-  PGHOST: {{ "postgres" | quote }}
+  PGHOST: {{ "postgres-service" | quote }}
   PGPORT: {{ .Values.postgres.PGPORT | quote }}
   USE_REDIS_CACHE: "true"
   REDIS_URL: {{ "redis://redis-service:6379/0" | quote }}
   RUNNING_AUTOMATED_TEST_SUITE: "false"
   METIS_STATUS_URL: {{ .Values.inference_api.METIS_STATUS_URL | quote }}
   GLOBUS_DASHBOARD_REDIRECT_URI: {{ .Values.inference_api.GLOBUS_DASHBOARD_REDIRECT_URI | quote }}
+  GUNICORN_WORKERS: {{ .Values.gunicorn.GUNICORN_WORKERS | quote }}

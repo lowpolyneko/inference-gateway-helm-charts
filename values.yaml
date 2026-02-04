@@ -1,6 +1,9 @@
 http_proxy: http://proxy.alcf.anl.gov:3128/
 https_proxy: http://proxy.alcf.anl.gov:3128/
 
+gunicorn:
+  GUNICORN_WORKERS: 1
+
 inference_api:
   image: goharbor.alcf.anl.gov/inference-service/inference-api:sleep
   RATE_LIMIT_PER_SEC_PER_USER: 40
