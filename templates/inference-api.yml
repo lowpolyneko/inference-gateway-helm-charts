@@ -155,7 +155,7 @@ data:
   PGHOST: {{ "postgres" | quote }}
   PGPORT: {{ .Values.postgres.PGPORT | quote }}
   USE_REDIS_CACHE: "true"
-  REDIS_URL: {{ "redis://redis:6379/0" | quote }}
+  REDIS_URL: {{ "redis://redis-service:6379/0" | quote }}
   RUNNING_AUTOMATED_TEST_SUITE: "false"
   METIS_STATUS_URL: {{ .Values.inference_api.METIS_STATUS_URL | quote }}
   GLOBUS_DASHBOARD_REDIRECT_URI: {{ .Values.inference_api.GLOBUS_DASHBOARD_REDIRECT_URI | quote }}
