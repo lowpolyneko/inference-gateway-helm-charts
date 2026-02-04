@@ -90,15 +90,3 @@ render the chart using the CLI tool, and applying with `kubectl`:
 ```bash
 helm template . --values values.yaml --namespace $NAMESPACE | kubectl apply -f -
 ```
-## Debuggin Tips
-
-During development, if your pod crashes but you want to go inside to investigate, use an image that does not start the application, and add this to the facility-api.yml file (under containers):
-
-```
-        command:
-          - /bin/sh
-          - -c
-          - sleep infinity
-```
-
-Then deploy the application, and go inside the pod.
