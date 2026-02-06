@@ -16,6 +16,7 @@ postgres:
   POSTGRES_DB: postgres
   POSTGRES_USER: dataportaldev
   PGPORT: 5432
+  STORAGE_SIZE: 50Mi
 
 redis:
   image: goharbor.alcf.anl.gov/inference-service/redis:7

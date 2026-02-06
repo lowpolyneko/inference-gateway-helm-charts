@@ -61,6 +61,13 @@ spec:
               secretKeyRef:
                 name: inference-api-secrets
                 key: POSTGRES_PASSWORD
+        volumeMounts:
+          - name: postgres-storage
+            mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: postgres-storage
+          persistentVolumeClaim:
+            claimName: postgres-storage
       imagePullSecrets:
         - name: goharborcred
 
@@ -148,6 +155,20 @@ spec:
       port: {{ .Values.redis.PORT | default 6379 }} 
       targetPort: {{ .Values.redis.PORT | default 6379 }} 
   type: ClusterIP
+
+---
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-storage
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: {{ .Values.postgres.STORAGE_SIZE }}
+  storageClassName: camel
 
 ---
 
