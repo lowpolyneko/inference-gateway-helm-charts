@@ -168,7 +168,7 @@ spec:
   resources:
     requests:
       storage: {{ .Values.postgres.STORAGE_SIZE }}
-  storageClassName: camel
+  storageClassName: camel-nfs
 
 ---
 
