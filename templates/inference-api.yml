@@ -162,13 +162,14 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: postgres-storage
+  namespace: {{ .Release.Namespace }}
 spec:
   accessModes:
     - ReadWriteMany
   resources:
     requests:
       storage: {{ .Values.postgres.STORAGE_SIZE }}
-  storageClassName: camel-nfs
+  storageClassName: camel
 
 ---
 

@@ -5,7 +5,7 @@ gunicorn:
   GUNICORN_WORKERS: 1
 
 inference_api:
-  image: goharbor.alcf.anl.gov/inference-service/inference-api:v0.3
+  image: ghcr.io/lowpolyneko/inference-api:4180f5217c0fc8239d2483a3278856549f7ce573
   RATE_LIMIT_PER_SEC_PER_USER: 40
   REDIS_URL: redis://127.0.0.1:6379/1
   METIS_STATUS_URL: https://metis.alcf.anl.gov/status
