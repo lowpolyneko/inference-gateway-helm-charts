@@ -24,3 +24,9 @@ redis:
 
 open-webui:
   image: ghcr.io/argonne-lcf/open-webui:git-18bfabb
+
+  name: ALCF Inference Service
+  url: https://inference.alcf.anl.gov # This tells the backend to redirect the authentication to the frontend w/ the auth code
+
+  defaultUserRole: user
+  userAgent: Open-WebUI-AuroraGPT
