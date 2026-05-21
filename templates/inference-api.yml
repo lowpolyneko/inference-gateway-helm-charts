@@ -114,6 +114,34 @@ spec:
 
 ---
 
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openwebui-deployment
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: openwebui
+spec:
+  selector:
+    matchLabels:
+      app: openwebui
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: openwebui
+    spec:
+      containers:
+      - name: openwebui
+        image: {{ .Values.openwebui.image | quote }}
+        ports:
+        - containerPort: 80
+          name: openwebui
+      imagePullSecrets:
+        - name: goharborcred
+
+---
+
 apiVersion: v1
 kind: Service
 metadata:
