@@ -13,6 +13,7 @@ data:
   GLOBUS_DASHBOARD_APPLICATION_ID: {{ .Values.globus.dashboard.id | quote }}
   GLOBUS_DASHBOARD_GROUP: {{ .Values.globus.dashboard.group | quote }}
   GLOBUS_DASHBOARD_POLICY_ID: {{ .Values.globus.dashboard.policyID | quote }}
+  GLOBUS_DASHBOARD_REDIRECT_URI: {{ .Values.globus.dashboard.redirectUri | quote }}
   GLOBUS_POLICIES: {{ .Values.globus.policies | quote }}
 
 ---

@@ -48,7 +48,10 @@ spec:
         - name: AIOHTTP_CLIENT_TIMEOUT_MODEL_LIST
           value: 12
         envFrom:
-          configMapRef: open-webui-config
+        - configMapRef:
+            name: proxy-config
+        - configMapRef:
+            name: open-webui-config
       imagePullSecrets:
         - name: goharborcred
 
@@ -60,8 +63,6 @@ metadata:
   name: open-webui-config
   namespace: {{ .Release.Namespace }}
 data:
-  http_proxy: {{ .Values.http_proxy | quote}}
-  https_proxy: {{ .Values.https_proxy | quote }}
   WEBUI_NAME: {{ .Values.open-webui.name | quote }}
   WEBUI_URL: {{ .Values.open-webui.url | quote }}
   DEFAULT_USER_ROLE: {{ .Values.open-webui.defaultUserRole | quote }}

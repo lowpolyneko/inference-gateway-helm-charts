@@ -16,18 +16,32 @@ globus:
     secret:
     group:
     policyID:
+    redirectUri: http://localhost:8000/dashboard/callback
 
   policies:
 
 gunicorn:
-  GUNICORN_WORKERS: 1
+  workers: 1
 
-inference_api:
+inference-api:
   image: ghcr.io/lowpolyneko/inference-api:4180f5217c0fc8239d2483a3278856549f7ce573
-  RATE_LIMIT_PER_SEC_PER_USER: 40
-  REDIS_URL: redis://127.0.0.1:6379/1
-  METIS_STATUS_URL: https://metis.alcf.anl.gov/status
-  GLOBUS_DASHBOARD_REDIRECT_URI: http://localhost:8000/dashboard/callback
+
+  secretKey:
+
+  serviceAccount:
+    id:
+    secret:
+
+  metis:
+    statusUrl: https://metis.alcf.anl.gov/status
+    gptOssApiKey:
+    maverickApiKey:
+
+  streaming:
+    serverHost:
+    internalSecret:
+
+  rateLimitPerSecPerUser: 40
 
 postgres:
   image: goharbor.alcf.anl.gov/inference-service/postgres:15
