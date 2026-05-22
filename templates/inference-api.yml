@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: inference-api
-        image: {{ .Values.inference-api.image | quote }}
+        image: {{ index .Values "inference-api" "image" | quote }}
         ports:
         - containerPort: 7000
           name: inference-api
@@ -96,10 +96,10 @@ metadata:
   namespace: {{ .Release.Namespace }}
 data:
   GUNICORN_WORKERS: {{ .Values.gunicorn.workers | quote }}
-  METIS_STATUS_URL: {{ .Values.inference-api.metis.statusUrl | quote }}
-  RATE_LIMIT_PER_SEC_PER_USER: {{ .Values.inference-api.rateLimitPerSecPerUser | quote }}
-  SERVICE_ACCOUNT_ID: {{ .Values.inference-api.serviceAccount.id | quote }}
-  STREAMING_SERVER_HOST: {{ .Values.inference-api.streaming.serverHost | quote }}
+  METIS_STATUS_URL: {{ index .Values "inference-api" "metis" "statusUrl" | quote }}
+  RATE_LIMIT_PER_SEC_PER_USER: {{ index .Values "inference-api" "rateLimitPerSecPerUser" | quote }}
+  SERVICE_ACCOUNT_ID: {{ index .Values "inference-api" "serviceAccount" "id" | quote }}
+  STREAMING_SERVER_HOST: {{ index .Values "inference-api" "streaming" "serverHost" | quote }}
 
 ---
 
@@ -109,11 +109,11 @@ metadata:
   name: inference-api-secrets
   namespace: {{ .Release.Namespace }}
 stringData:
-  INTERNAL_STREAMING_SECRET: {{ .Values.inference-api.streaming.internalSecret | quote }}
-  METIS_GPT_OSS_120B_API_KEY: {{ .Values.inference-api.metis.gptOssApiKey | quote }}
-  METIS_MAVERICK_17B_128E_API_KEY: {{ .Values.inference-api.metis.maverickApiKey | quote }}
-  SECRET_KEY: {{ .Values.inference-api.secretKey | quote }}
-  SERVICE_ACCOUNT_SECRET: {{ .Values.inference-api.serviceAccount.secret | quote }}
+  INTERNAL_STREAMING_SECRET: {{ index .Values "inference-api" "streaming" "internalSecret" | quote }}
+  METIS_GPT_OSS_120B_API_KEY: {{ index .Values "inference-api" "metis" "gptOssApiKey" | quote }}
+  METIS_MAVERICK_17B_128E_API_KEY: {{ index .Values "inference-api" "metis" "maverickApiKey" | quote }}
+  SECRET_KEY: {{ index .Values "inference-api" "secretKey" | quote }}
+  SERVICE_ACCOUNT_SECRET: {{ index .Values "inference-api" "serviceAccount" "secret" | quote }}
 
 ---
 

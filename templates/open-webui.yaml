@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: open-webui
-        image: {{ .Values.open-webui.image | quote }}
+        image: {{ index .Values "open-webui" "image" | quote }}
         ports:
         - containerPort: 80
           name: open-webui
@@ -63,7 +63,7 @@ metadata:
   name: open-webui-config
   namespace: {{ .Release.Namespace }}
 data:
-  WEBUI_NAME: {{ .Values.open-webui.name | quote }}
-  WEBUI_URL: {{ .Values.open-webui.url | quote }}
-  DEFAULT_USER_ROLE: {{ .Values.open-webui.defaultUserRole | quote }}
-  USER_AGENT: {{ .Values.open-webui.userAgent | quote }}
+  WEBUI_NAME: {{ index .Values "open-webui" "name" | quote }}
+  WEBUI_URL: {{ index .Values "open-webui" "url" | quote }}
+  DEFAULT_USER_ROLE: {{ index .Values "open-webui" "defaultUserRole" | quote }}
+  USER_AGENT: {{ index .Values "open-webui" "userAgent" | quote }}
