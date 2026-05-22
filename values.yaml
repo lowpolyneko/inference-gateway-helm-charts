@@ -18,6 +18,16 @@ globus:
     policyID:
     redirectUri: http://localhost:8000/dashboard/callback
 
+  client:
+    id:
+    secret:
+    oAuthScopes:
+    - openid
+    - email
+    - profile
+    scope:
+    highAssurancePolicy:
+
   policies:
 
 gunicorn:
@@ -25,6 +35,8 @@ gunicorn:
 
 inference-api:
   image: ghcr.io/lowpolyneko/inference-api:4180f5217c0fc8239d2483a3278856549f7ce573
+
+  url: https://inference-api.alcf.anl.gov
 
   secretKey:
 

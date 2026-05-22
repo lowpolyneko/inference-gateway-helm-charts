@@ -96,6 +96,7 @@ metadata:
   namespace: {{ .Release.Namespace }}
 data:
   GUNICORN_WORKERS: {{ .Values.gunicorn.workers | quote }}
+  INFERENCE_SERVICE_URL: {{ index .Values "inference-api" "url" | quote }}
   METIS_STATUS_URL: {{ index .Values "inference-api" "metis" "statusUrl" | quote }}
   RATE_LIMIT_PER_SEC_PER_USER: {{ index .Values "inference-api" "rateLimitPerSecPerUser" | quote }}
   SERVICE_ACCOUNT_ID: {{ index .Values "inference-api" "serviceAccount" "id" | quote }}
