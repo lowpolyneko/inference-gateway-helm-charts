@@ -25,9 +25,9 @@ spec:
           name: inference-api
         env:
         - name: RUNNING_AUTOMATED_TEST_SUITE
-          value: false
+          value: 'false'
         - name: USE_REDIS_CACHE
-          value: true
+          value: 'true'
         - name: REDIS_URL
           value: "redis://redis-service:6379/0"
         - name: PGHOST
