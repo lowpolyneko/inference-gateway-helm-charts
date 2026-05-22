@@ -42,7 +42,8 @@ postgres:
 
 redis:
   image: goharbor.alcf.anl.gov/inference-service/redis:7
-  PORT: 6379
+
+  port: 6379
 
 open-webui:
   image: ghcr.io/argonne-lcf/open-webui:git-18bfabb
