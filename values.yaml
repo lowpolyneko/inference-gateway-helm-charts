@@ -31,10 +31,14 @@ inference_api:
 
 postgres:
   image: goharbor.alcf.anl.gov/inference-service/postgres:15
-  POSTGRES_DB: postgres
-  POSTGRES_USER: dataportaldev
-  PGPORT: 5432
-  STORAGE_SIZE: 50Mi
+
+  db: postgres
+  port: 5432
+
+  user: dataportaldev
+  password:
+
+  pvcSize: 50Mi
 
 redis:
   image: goharbor.alcf.anl.gov/inference-service/redis:7
