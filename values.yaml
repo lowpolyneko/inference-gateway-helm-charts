@@ -1,6 +1,24 @@
 http_proxy: http://proxy.alcf.anl.gov:3128/
 https_proxy: http://proxy.alcf.anl.gov:3128/
 
+globus:
+  authorized:
+    serviceUsernames: []
+    idpDomains: []
+    groupsPerIDP: {}
+
+  application:
+    id:
+    secret:
+
+  dashboard:
+    id:
+    secret:
+    group:
+    policyID:
+
+  policies:
+
 gunicorn:
   GUNICORN_WORKERS: 1
 
