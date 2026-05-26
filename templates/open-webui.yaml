@@ -51,6 +51,10 @@ spec:
         - configMapRef:
             name: proxy-config
         - configMapRef:
+            name: globus-config
+        - secretRef:
+            name: globus-secrets
+        - configMapRef:
             name: open-webui-config
         - secretRef:
             name: open-webui-secrets
@@ -67,20 +71,6 @@ metadata:
 data:
   DEFAULT_USER_ROLE: {{ index .Values "open-webui" "defaultUserRole" | quote }}
   GATEWAY_API_WHOAMI_URL: {{ index .Values "inference-api" "url" | printf "%s/resource_server/whoami" | quote }}
-  GLOBUS_CLIENT_ID: {{ .Values.globus.client.id | quote }}
-  GLOBUS_HIGH_ASSURANCE_POLICY:  {{ .Values.globus.client.highAssurancePolicy | quote }}
-  GLOBUS_INFERENCE_SERVICE_SCOPE: {{ .Values.globus.client.scope | quote }}
-  GLOBUS_OAUTH_SCOPE: {{ .Values.globus.client.oAuthScopes | toStrings | join " " | printf "%s %s" .Values.globus.client.scope | quote }}
   USER_AGENT: {{ index .Values "open-webui" "userAgent" | quote }}
   WEBUI_NAME: {{ index .Values "open-webui" "name" | quote }}
   WEBUI_URL: {{ index .Values "open-webui" "url" | quote }}
-
----
-
-apiVersion: v1
-kind: Secret
-metadata:
-  name: open-webui-secrets
-  namespace: {{ .Release.Namespace }}
-stringData:
-  GLOBUS_CLIENT_SECRET: {{ .Values.globus.client.secret | quote }}
